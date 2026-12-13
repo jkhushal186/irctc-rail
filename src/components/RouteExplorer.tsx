@@ -1308,7 +1308,7 @@ export const RouteExplorer: React.FC<RouteExplorerProps> = ({
                         className="route-remove-food"
                         onClick={onRemoveFood}
                       >
-                        Remove food
+                        Remove food cost
                       </button>
                     )}
                     <button
