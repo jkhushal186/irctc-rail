@@ -4117,3 +4117,69 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* First-visit language preference screen */
+#irctc-intro {
+  cursor: default;
+  padding: 24px;
+}
+#irctc-intro .language-choice {
+  width: min(420px, 92vw);
+  margin-top: 14px;
+  padding: 22px 24px;
+  border: 1px solid #e4ebf1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(19, 48, 72, 0.10);
+  text-align: center;
+  color: #18334b;
+}
+#irctc-intro .language-choice h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 850;
+}
+#irctc-intro .language-choice p {
+  margin: 5px 0 18px;
+  color: #526477;
+  font-size: 17px;
+  font-weight: 650;
+}
+#irctc-intro .language-choice-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#irctc-intro .language-choice-actions button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #0b5b91;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+#irctc-intro .language-choice-actions button:hover {
+  background: #084875;
+  transform: translateY(-1px);
+}
+#irctc-intro .language-choice small {
+  display: block;
+  margin-top: 12px;
+  color: #758394;
+  font-size: 11px;
+}
+#irctc-intro .language-choice small + small {
+  margin-top: 3px;
+}
+@media (max-width: 480px) {
+  #irctc-intro .language-choice {
+    padding: 18px 16px;
+  }
+  #irctc-intro .full-name {
+    letter-spacing: .06em;
+  }
+}
