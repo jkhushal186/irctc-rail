@@ -113,6 +113,10 @@ export const ComplaintModal: React.FC<ComplaintModalProps> = ({
   const [description, setDescription] = useState<string>('');
   const [compMethod, setCompMethod] = useState<CompensationMethod>('ewallet');
   const [dockets, setDockets] = useState<FiledComplaint[]>([]);
+  const [tdrPnr, setTdrPnr] = useState('');
+  const [tdrJourneyDate, setTdrJourneyDate] = useState('');
+  const [tdrReason, setTdrReason] = useState('Train cancelled');
+  const [tdrFile, setTdrFile] = useState<File | null>(null);
 
   const selectedTrain = useMemo(
     () => CURATED_TRAINS.find((t) => t.number === selectedTrainNumber) ?? CURATED_TRAINS[0],
@@ -315,6 +319,80 @@ export const ComplaintModal: React.FC<ComplaintModalProps> = ({
 
             {/* Right: Live Action Docket & 24-Hour Compensation Center */}
             <div className="util-stack">
+              <div className="util-card complaint-tdr-card">
+                <div className="util-card-head">
+                  <h4>File TDR · Ticket Deposit Receipt</h4>
+                  <span className="util-meta-text">Refund request</span>
+                </div>
+                <p className="util-meta-text" style={{ margin: '4px 0 12px' }}>
+                  Submit a TDR request for an eligible ticket. Add supporting proof if required.
+                </p>
+                <div className="util-form-row">
+                  <div className="field">
+                    <label htmlFor="tdrPnr">PNR NUMBER</label>
+                    <input
+                      id="tdrPnr"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={tdrPnr}
+                      onChange={(e) => setTdrPnr(e.target.value.replace(/\\D/g, '').slice(0, 10))}
+                      placeholder="Enter 10-digit PNR"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="tdrDate">JOURNEY DATE</label>
+                    <input
+                      id="tdrDate"
+                      type="date"
+                      value={tdrJourneyDate}
+                      onChange={(e) => setTdrJourneyDate(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="field" style={{ marginTop: '10px' }}>
+                  <label htmlFor="tdrReason">REASON FOR TDR</label>
+                  <select id="tdrReason" value={tdrReason} onChange={(e) => setTdrReason(e.target.value)}>
+                    <option>Train cancelled</option>
+                    <option>Train running more than 3 hours late</option>
+                    <option>Passenger did not travel</option>
+                    <option>Train diverted and passenger did not travel</option>
+                    <option>AC failure</option>
+                    <option>Coach not attached</option>
+                    <option>Other eligible reason</option>
+                  </select>
+                </div>
+                <div className="field" style={{ marginTop: '10px' }}>
+                  <label htmlFor="tdrProof">ATTACH SUPPORTING FILE (OPTIONAL)</label>
+                  <input
+                    id="tdrProof"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onChange={(e) => setTdrFile(e.target.files?.[0] ?? null)}
+                  />
+                  <small className="util-meta-text">
+                    {tdrFile ? `Selected: ${tdrFile.name}` : 'PDF or image · Max 10 MB'}
+                  </small>
+                </div>
+                <button
+                  type="button"
+                  className="search search-sexy util-full-btn"
+                  style={{ marginTop: '12px' }}
+                  disabled={tdrPnr.length !== 10 || !tdrJourneyDate}
+                  onClick={() => {
+                    const ref = `TDR-${Math.floor(100000 + Math.random() * 899999)}`;
+                    onNotify(`TDR request ${ref} prepared for PNR ${tdrPnr}. Complete submission through IRCTC TDR services.`);
+                    setTdrPnr('');
+                    setTdrJourneyDate('');
+                    setTdrFile(null);
+                  }}
+                >
+                  File TDR Request <span className="search-arrow">→</span>
+                </button>
+                <small className="util-meta-text" style={{ display: 'block', marginTop: '8px' }}>
+                  This demo prepares the request only; final TDR submission and refund eligibility are handled by IRCTC.
+                </small>
+              </div>
               <div className="util-card">
                 <div className="util-card-head">
                   <h4>2. Next-Station Action &amp; 24h Compensation</h4>
