@@ -973,69 +973,6 @@ export default function App() {
               }}
             />
 
-            <div className="travel-updates" id="travel-updates">
-              <div className="updates-head">
-                <div>
-                  <h3>Travel updates</h3>
-                  <p>Open live Weather, Cancelled &amp; Delayed windows</p>
-                </div>
-              </div>
-              <div className="update-buttons">
-                <button
-                  type="button"
-                  className={activeUpdate === 'weather' ? 'active' : ''}
-                  onClick={() => {
-                    setActiveUpdate('weather');
-                    setUpdatesModalTab('weather');
-                  }}
-                >
-                  <span>🌦️</span>
-                  <b>Weather</b>
-                </button>
-                <button
-                  type="button"
-                  className={activeUpdate === 'cancelled' ? 'active' : ''}
-                  onClick={() => {
-                    setActiveUpdate('cancelled');
-                    setUpdatesModalTab('cancelled');
-                  }}
-                >
-                  <span>🚫</span>
-                  <b>Cancelled trains</b>
-                </button>
-                <button
-                  type="button"
-                  className={activeUpdate === 'delayed' ? 'active' : ''}
-                  onClick={() => {
-                    setActiveUpdate('delayed');
-                    setUpdatesModalTab('delayed');
-                  }}
-                >
-                  <span>⏱️</span>
-                  <b>Delayed trains</b>
-                </button>
-              </div>
-              <button
-                type="button"
-                className="update-result update-result-btn"
-                id="travelUpdateResult"
-                onClick={() => setUpdatesModalTab(activeUpdate ?? 'weather')}
-              >
-                {activeUpdate ? (
-                  <>
-                    <b>{TRAVEL_UPDATES[activeUpdate].title}</b>
-                    <br />
-                    {TRAVEL_UPDATES[activeUpdate].summary}
-                    <div style={{ marginTop: '4px', fontSize: '9.5px', color: '#16834b', fontWeight: 700 }}>
-                      {TRAVEL_UPDATES[activeUpdate].affected} · Click to open live window →
-                    </div>
-                  </>
-                ) : (
-                  'Click Weather, Cancelled trains, or Delayed trains to open its live status window →'
-                )}
-              </button>
-            </div>
-
             <div className="foot">
               <span>IRCTC Rail Services Concept</span>
               <span>Designed for desktop + mobile</span>
