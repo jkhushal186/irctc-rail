@@ -252,6 +252,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   } | null>(null);
 
   const [paymentTab, setPaymentTab] = useState<'upi' | 'card' | 'wallet'>('upi');
+  const [includeFoodCost, setIncludeFoodCost] = useState(true);
   const [upiId, setUpiId] = useState('traveler@okicici');
   const [cardNumber, setCardNumber] = useState('4532 •••• •••• 8910');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -358,8 +359,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       : Math.round((baseTotal + reservationCharge + seatChargeTotal) * 0.05);
   const insuranceTotal = travelInsurance ? Math.round(passengerCount * 1) : 0;
   const gatewayFee = paymentTab === 'upi' ? 0 : 18;
+  const foodCost = mealSelection.items.length > 0 ? (mealSelection.totalPaid ?? 0) : 0;
+  const payableFoodCost = includeFoodCost ? foodCost : 0;
   const grandTotal =
-    baseTotal + seatChargeTotal + reservationCharge + gstAmount + insuranceTotal + gatewayFee;
+    baseTotal + seatChargeTotal + reservationCharge + gstAmount + insuranceTotal + gatewayFee + payableFoodCost;
 
   const previewAgeForCoach =
     passengers[Math.min(selectedSeats.length, passengers.length - 1)]?.age ?? passengers[0]?.age;
@@ -1433,6 +1436,20 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               <span>GST (5% AC Classes)</span>
               <span className="font-mono tabular-nums text-slate-900">{formatRupees(gstAmount)}</span>
             </div>
+            {foodCost > 0 && (
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-slate-700">
+                <div className="min-w-0">
+                  <span className="font-semibold">Food cost</span>
+                  <span className="block text-[10px] text-slate-500">{mealSelection.items.length} pantry item{mealSelection.items.length === 1 ? '' : 's'} · shown separately</span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className={`font-mono tabular-nums font-semibold ${includeFoodCost ? 'text-slate-900' : 'text-slate-400 line-through'}`}>{formatRupees(foodCost)}</span>
+                  <button type="button" onClick={() => setIncludeFoodCost((value) => !value)} className="text-[11px] font-semibold text-[#1B365D] hover:underline">
+                    {includeFoodCost ? 'Remove' : 'Add back'}
+                  </button>
+                </div>
+              </div>
+            )}
             {travelInsurance && (
               <div className="flex items-center justify-between text-slate-600">
                 <span>Travel Insurance</span>
