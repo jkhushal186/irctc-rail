@@ -1347,6 +1347,28 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </p>
             )}
 
+            {foodCost > 0 && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold text-slate-900">Food &amp; Catering Charges</p>
+                    <p className="text-[11px] text-slate-600">{mealSelection.items.length} selected pantry item{mealSelection.items.length === 1 ? '' : 's'}</p>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-slate-900">{formatRupees(foodCost)}</span>
+                </div>
+                <div className="flex items-center justify-between border-t border-amber-200 pt-2">
+                  <span className="text-xs text-slate-700">{includeFoodCost ? 'Included in payment' : 'Excluded from payment'}</span>
+                  <button type="button" onClick={() => setIncludeFoodCost((value) => !value)} className="text-xs font-bold text-[#1B365D] hover:underline">
+                    {includeFoodCost ? 'Remove food cost' : 'Add food cost'}
+                  </button>
+                </div>
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-slate-700">Food payable</span>
+                  <span className="font-mono text-slate-900">{formatRupees(payableFoodCost)}</span>
+                </div>
+              </div>
+            )}
+
             {/* Read-Only Railway Luggage Weight Guideline (No Collection Site / No Button) */}
             <div className="mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
               <div className="flex items-center justify-between gap-2">
