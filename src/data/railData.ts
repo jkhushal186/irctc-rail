@@ -209,8 +209,11 @@ export const MEAL_CATEGORIES: Record<string, string[]> = {
   ],
   Bakery: ['Veg puff', 'Muffin', 'Cookies', 'Brownie'],
   Sweets: ['Gulab jamun', 'Rasgulla', 'Jalebi', 'Ladoo', 'Kaju katli', 'Rasmalai', 'Fruit bowl', 'Ice cream'],
-  'Hot beverages': ['Tea', 'Masala tea', 'Ginger tea', 'Coffee', 'Black coffee', 'Milk', 'Hot chocolate'],
-  'Cold beverages': ['Packaged water', 'Soda', 'Lemon water', 'Fresh lime', 'Buttermilk', 'Lassi', 'Cold coffee', 'Juice', 'Soft drink'],
+  Beverages: [
+    'Tea', 'Masala tea', 'Ginger tea', 'Coffee', 'Black coffee', 'Milk', 'Hot chocolate',
+    'Packaged water', 'Soda', 'Lemon water', 'Fresh lime', 'Buttermilk', 'Lassi',
+    'Cold coffee', 'Juice', 'Soft drink',
+  ],
 };
 
 export const NON_VEG_MEAL_ITEMS = new Set<string>([
