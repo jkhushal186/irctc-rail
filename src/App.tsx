@@ -971,6 +971,11 @@ export default function App() {
                 setMealTrainContext(trainCtx ?? null);
                 setMealsOpen(true);
               }}
+              hasFoodSelection={mealSelection.items.length > 0}
+              onRemoveFood={() => {
+                setMealSelection({ diet: 'none', items: [], notes: '' });
+                notify('Food selection removed.');
+              }}
             />
 
             <div className="foot">
