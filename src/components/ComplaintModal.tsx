@@ -368,7 +368,16 @@ export const ComplaintModal: React.FC<ComplaintModalProps> = ({
                     id="tdrProof"
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png"
-                    onChange={(e) => setTdrFile(e.target.files?.[0] ?? null)}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] ?? null;
+                      if (file && file.size > 10 * 1024 * 1024) {
+                        onNotify('File is larger than 10 MB. Please choose a smaller file.');
+                        e.target.value = '';
+                        setTdrFile(null);
+                        return;
+                      }
+                      setTdrFile(file);
+                    }}
                   />
                   <small className="util-meta-text">
                     {tdrFile ? `Selected: ${tdrFile.name}` : 'PDF or image · Max 10 MB'}
@@ -381,7 +390,7 @@ export const ComplaintModal: React.FC<ComplaintModalProps> = ({
                   disabled={tdrPnr.length !== 10 || !tdrJourneyDate}
                   onClick={() => {
                     const ref = `TDR-${Math.floor(100000 + Math.random() * 899999)}`;
-                    onNotify(`TDR request ${ref} prepared for PNR ${tdrPnr}. Complete submission through IRCTC TDR services.`);
+                    onNotify(`TDR request ${ref} prepared for PNR ${tdrPnr} · ${tdrReason}. Complete submission through IRCTC TDR services.`);
                     setTdrPnr('');
                     setTdrJourneyDate('');
                     setTdrFile(null);
