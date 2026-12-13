@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Globe2, Languages } from 'lucide-react';
 import { TrainEmblemSvg } from './BrandMark';
 
 type SiteLanguage = 'en' | 'hi';
@@ -6,14 +7,7 @@ type SiteLanguage = 'en' | 'hi';
 export const IntroSplash: React.FC = () => {
   const [fading, setFading] = useState(false);
   const [removed, setRemoved] = useState(false);
-  const [chosen, setChosen] = useState<SiteLanguage | null>(() => {
-    try {
-      const saved = localStorage.getItem('irctc_site_language');
-      return saved === 'en' || saved === 'hi' ? saved : null;
-    } catch {
-      return null;
-    }
-  });
+  const [chosen, setChosen] = useState<SiteLanguage | null>(null);
 
   useEffect(() => {
     if (chosen) {
@@ -29,11 +23,6 @@ export const IntroSplash: React.FC = () => {
   }, [chosen]);
 
   const chooseLanguage = (language: SiteLanguage) => {
-    try {
-      localStorage.setItem('irctc_site_language', language);
-    } catch {
-      // Continue even when browser storage is unavailable.
-    }
     setChosen(language);
   };
 
@@ -55,18 +44,23 @@ export const IntroSplash: React.FC = () => {
       <div className="full-name">INDIAN RAILWAY CATERING AND TOURISM CORPORATION</div>
       {!chosen && (
         <section className="language-choice" aria-labelledby="language-choice-title">
+          <div className="language-choice-icon"><Globe2 /></div>
+          <span className="language-eyebrow">WELCOME TO INDIAN RAILWAYS</span>
           <h2 id="language-choice-title">Choose your language</h2>
           <p>अपनी भाषा चुनें</p>
           <div className="language-choice-actions">
-            <button type="button" onClick={() => chooseLanguage('en')}>
-              English
+            <button className="language-option" type="button" onClick={() => chooseLanguage('en')}>
+              <span className="language-option-symbol">A</span>
+              <span><strong>English</strong><small>Continue in English</small></span>
+              <span className="language-option-arrow">→</span>
             </button>
-            <button type="button" onClick={() => chooseLanguage('hi')}>
-              हिन्दी
+            <button className="language-option" type="button" onClick={() => chooseLanguage('hi')}>
+              <span className="language-option-symbol hindi-symbol">अ</span>
+              <span><strong>हिन्दी</strong><small>हिन्दी में आगे बढ़ें</small></span>
+              <span className="language-option-arrow">→</span>
             </button>
           </div>
-          <small>You can change your preference later.</small>
-          <small>आप अपनी पसंद बाद में बदल सकते हैं।</small>
+          <div className="language-choice-footer"><Languages size={14} /> Select your preferred language to continue</div>
         </section>
       )}
       <div className="intro-rule" />
