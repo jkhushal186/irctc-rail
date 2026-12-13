@@ -1185,26 +1185,17 @@ export const RouteExplorer: React.FC<RouteExplorerProps> = ({
                         <th>Station</th>
                         <th>Arr.</th>
                         <th>Dep.</th>
-                        <th>Food Available at Stop</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {stops.map((stop, j) => {
-                        const profile = getStationFoodProfile(stop.name);
-                        const previewDishes = profile.dishes
-                          .slice(0, 2)
-                          .map((d) => `${d.name} (₹${d.price})`)
-                          .join(' · ');
-                        return (
-                          <tr key={`${stop.name}-${j}`}>
-                            <td className="stop-no">{j + 1}</td>
-                            <td className="stop-name">{stop.name}</td>
-                            <td className="stop-time">{stop.arrives}</td>
-                            <td className="stop-time">{stop.departs}</td>
-                            <td className="stop-food-cell">{previewDishes}</td>
-                          </tr>
-                        );
-                      })}
+                      {stops.map((stop, j) => (
+                        <tr key={`${stop.name}-${j}`}>
+                          <td className="stop-no">{j + 1}</td>
+                          <td className="stop-name">{stop.name}</td>
+                          <td className="stop-time">{stop.arrives}</td>
+                          <td className="stop-time">{stop.departs}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
