@@ -57,104 +57,101 @@ const StationCombobox: React.FC<StationInputProps> = ({
   onChangeCode,
   excludeCode,
 }) => {
-  const selectedStation = STATIONS.find((s) => s.code === valueCode);
+  const selectedStation = STATIONS.find((st) => st.code === valueCode);
+  const [searchText, setSearchText] = useState(selectedStation ? selectedStation.name : '');
   const [open, setOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
   const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setSearchText(selectedStation ? selectedStation.name : '');
+  }, [valueCode]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setOpen(false);
+        const current = STATIONS.find((st) => st.code === valueCode);
+        setSearchText(current ? current.name : '');
       }
     };
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
-  }, []);
+  }, [valueCode]);
 
   const filteredStations: Station[] = STATIONS.filter((st) => {
     if (st.code === excludeCode) return false;
     const q = searchText.trim().toLowerCase();
     if (!q) return true;
-    return (
+    return st.name.toLowerCase().includes(q) ||
       st.code.toLowerCase().includes(q) ||
-      st.name.toLowerCase().includes(q) ||
-      st.city.toLowerCase().includes(q)
-    );
-  });
+      st.city.toLowerCase().includes(q);
+  }).slice(0, 30);
 
   return (
     <div ref={wrapperRef} className="relative flex-1 min-w-0">
-      <label
-        htmlFor={id}
-        className="block text-xs font-medium text-slate-500 mb-1.5"
-      >
+      <label htmlFor={id} className="block text-xs font-medium text-slate-500 mb-1.5">
         {label}
       </label>
-      <button
-        id={id}
-        type="button"
-        onClick={() => {
-          setSearchText('');
-          setOpen((prev) => !prev);
-        }}
-        className="w-full h-11 px-3.5 rounded-lg border border-slate-300 bg-white hover:border-slate-400 text-left flex items-center gap-2.5 transition-colors cursor-pointer"
-        aria-expanded={open}
-      >
-        <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
-        <div className="min-w-0 flex-1 flex items-baseline gap-2">
-          <span className="font-mono text-sm font-semibold text-[#1B365D] shrink-0">
-            {valueCode}
-          </span>
-          <span className="text-sm font-medium text-slate-900 truncate">
-            {selectedStation ? selectedStation.name : valueCode}
-          </span>
-        </div>
-      </button>
-
+      <div className="relative">
+        <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          id={id}
+          type="text"
+          autoComplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={open}
+          aria-controls={`${id}-station-options`}
+          value={searchText}
+          onFocus={() => setOpen(true)}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            setOpen(true);
+            const exact = STATIONS.find((st) =>
+              st.code.toLowerCase() === e.target.value.trim().toLowerCase() ||
+              st.name.toLowerCase() === e.target.value.trim().toLowerCase()
+            );
+            if (exact && exact.code !== excludeCode) onChangeCode(exact.code);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setOpen(false);
+            if (e.key === 'Enter' && open && filteredStations.length > 0) {
+              e.preventDefault();
+              const first = filteredStations[0];
+              onChangeCode(first.code);
+              setSearchText(first.name);
+              setOpen(false);
+            }
+          }}
+          placeholder="Type station or city..."
+          className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:border-[#1B365D] focus:ring-2 focus:ring-[#1B365D]/10"
+        />
+      </div>
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
-          <div className="p-2 border-b border-slate-100">
-            <input
-              type="text"
-              autoFocus
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Search city or station code..."
-              className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B365D]"
-            />
-          </div>
-          <ul className="max-h-60 overflow-y-auto divide-y divide-slate-100">
+        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden">
+          <ul id={`${id}-station-options`} role="listbox" className="max-h-60 overflow-y-auto divide-y divide-slate-100">
             {filteredStations.length === 0 ? (
-              <li className="px-4 py-3 text-sm text-slate-500">
-                No matching stations found
+              <li className="px-4 py-3 text-sm text-slate-500">No matching stations found</li>
+            ) : filteredStations.map((st) => (
+              <li key={st.code} role="option" aria-selected={st.code === valueCode}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    onChangeCode(st.code);
+                    setSearchText(st.name);
+                    setOpen(false);
+                  }}
+                  className="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between gap-3"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium text-slate-900 truncate">{st.name}</span>
+                    <span className="block text-xs text-slate-500 truncate">{st.city}, {st.state}</span>
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-[#1B365D] shrink-0">{st.code}</span>
+                </button>
               </li>
-            ) : (
-              filteredStations.map((st) => (
-                <li key={st.code}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChangeCode(st.code);
-                      setOpen(false);
-                    }}
-                    className="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors cursor-pointer"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium text-slate-900 truncate">
-                        {st.name}
-                      </div>
-                      <div className="text-xs text-slate-500 truncate">
-                        {st.city}, {st.state} · {st.zone} Zone
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-[#1B365D] shrink-0">
-                      {st.code}
-                    </span>
-                  </button>
-                </li>
-              ))
-            )}
+            ))}
           </ul>
         </div>
       )}
