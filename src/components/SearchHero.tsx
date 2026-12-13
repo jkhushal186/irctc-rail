@@ -81,7 +81,7 @@ const StationCombobox: React.FC<StationInputProps> = ({
   const filteredStations: Station[] = STATIONS.filter((st) => {
     if (st.code === excludeCode) return false;
     const q = searchText.trim().toLowerCase();
-    if (!q) return true;
+    if (!q) return false;
     return st.name.toLowerCase().includes(q) ||
       st.code.toLowerCase().includes(q) ||
       st.city.toLowerCase().includes(q);
@@ -103,10 +103,9 @@ const StationCombobox: React.FC<StationInputProps> = ({
           aria-expanded={open}
           aria-controls={`${id}-station-options`}
           value={searchText}
-          onFocus={() => setOpen(true)}
           onChange={(e) => {
             setSearchText(e.target.value);
-            setOpen(true);
+            setOpen(e.target.value.trim().length > 0);
             const exact = STATIONS.find((st) =>
               st.code.toLowerCase() === e.target.value.trim().toLowerCase() ||
               st.name.toLowerCase() === e.target.value.trim().toLowerCase()
