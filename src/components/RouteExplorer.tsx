@@ -1008,12 +1008,16 @@ interface RouteExplorerProps {
     seat?: PreselectedSeatOption | null
   ) => void;
   onOpenMeals: (trainContext?: TrainFoodContext) => void;
+  hasFoodSelection: boolean;
+  onRemoveFood: () => void;
 }
 
 export const RouteExplorer: React.FC<RouteExplorerProps> = ({
   onBookRoute,
   onBookWithSeat,
   onOpenMeals,
+  hasFoodSelection,
+  onRemoveFood,
 }) => {
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [selectedRouteIdx, setSelectedRouteIdx] = useState<number>(0);
@@ -1297,14 +1301,25 @@ export const RouteExplorer: React.FC<RouteExplorerProps> = ({
                       Starting fare <strong>{formatRupees(activeClassTier.baseFare)}</strong>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="route-action primary route-book-sexy"
-                    onClick={() => triggerBookHere(activeClassTier.classCode)}
-                  >
-                    <span>Book Now</span>
-                    <span className="search-arrow">→</span>
-                  </button>
+                  <div className="route-highlight-actions">
+                    {hasFoodSelection && (
+                      <button
+                        type="button"
+                        className="route-remove-food"
+                        onClick={onRemoveFood}
+                      >
+                        Remove food
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="route-action primary route-book-sexy"
+                      onClick={() => triggerBookHere(activeClassTier.classCode)}
+                    >
+                      <span>Book Now</span>
+                      <span className="search-arrow">→</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
