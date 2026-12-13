@@ -149,7 +149,10 @@ export default function App() {
 
   const [loginModalOpen, setLoginModalOpen] = useState<boolean>(false);
   const [userIdInput, setUserIdInput] = useState<string>('');
-  const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
+  const [loggedInUser, setLoggedInUser] = useState<string | null>(() => {
+    try { return localStorage.getItem('irctc_demo_user'); } catch { return null; }
+  });
+  const [myAccountOpen, setMyAccountOpen] = useState<boolean>(false);
 
   const [activeUtilityService, setActiveUtilityService] = useState<UtilityServiceId | null>(null);
   const [walletBalance, setWalletBalance] = useState<number>(4250);
@@ -371,6 +374,8 @@ export default function App() {
                   onClick={() => {
                     if (loggedInUser) {
                       setLoggedInUser(null);
+                      try { localStorage.removeItem('irctc_demo_user'); } catch { /* ignore */ }
+                      setMyAccountOpen(false);
                       notify('Signed out of IRCTC account.');
                     } else {
                       setLoginModalOpen(true);
@@ -378,7 +383,7 @@ export default function App() {
                   }}
                 >
                   {loggedInUser ? (
-                    `${loggedInUser} · Sign out`
+                    `${loggedInUser} · My Account / Sign out`
                   ) : (
                     <>
                       <span className="login-label-full">Login / Register</span>
@@ -1062,6 +1067,59 @@ export default function App() {
         </div>
       )}
 
+      {myAccountOpen && loggedInUser && (
+        <div role="dialog" aria-modal="true" className="booking-modal-backdrop" onClick={(e) => {
+          if (e.target === e.currentTarget) setMyAccountOpen(false);
+        }}>
+          <div className="booking-modal" style={{ width: 'min(900px, 96vw)', maxHeight: '88vh', overflowY: 'auto', background: '#fff', borderRadius: 16, padding: 20 }}>
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <p className="text-xs text-slate-500">SIGNED IN ACCOUNT</p>
+                <h2 className="text-lg font-bold text-slate-900">{loggedInUser}</h2>
+              </div>
+              <button type="button" onClick={() => setMyAccountOpen(false)} className="px-3 py-2 rounded-lg border text-sm">Close</button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+              <div className="rounded-lg bg-slate-50 p-3"><small className="text-slate-500">Bookings</small><div className="text-xl font-bold">{bookings.length}</div></div>
+              <div className="rounded-lg bg-slate-50 p-3"><small className="text-slate-500">Saved travellers</small><div className="text-xl font-bold">{savedTravellers.length}</div></div>
+              <div className="rounded-lg bg-slate-50 p-3"><small className="text-slate-500">e-Wallet balance</small><div className="text-xl font-bold">{formatRupees(walletBalance)}</div></div>
+              <div className="rounded-lg bg-slate-50 p-3"><small className="text-slate-500">Loyalty points</small><div className="text-xl font-bold">{loyaltyPoints.toLocaleString('en-IN')}</div></div>
+            </div>
+            <div className="flex flex-wrap gap-2 mb-4">
+              <button type="button" className="search" onClick={() => { setMyAccountOpen(false); setActiveUtilityService('wallet'); }}>e-Wallet</button>
+              <button type="button" className="search" onClick={() => { setMyAccountOpen(false); setActiveUtilityService('loyalty'); }}>Loyalty</button>
+            </div>
+            <h3 className="font-bold text-slate-900 mb-2">My Bookings</h3>
+            {bookings.length === 0 ? (
+              <p className="text-sm text-slate-500 rounded-lg bg-slate-50 p-4">No bookings saved on this browser yet.</p>
+            ) : (
+              <div className="space-y-2">
+                {bookings.map((ticket) => (
+                  <div key={ticket.pnr} className="border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="font-bold text-sm text-slate-900">{ticket.trainNumber} · {ticket.trainName}</div>
+                      <div className="text-xs text-slate-600">{ticket.fromName} ({ticket.fromCode}) → {ticket.toName} ({ticket.toCode}) · {ticket.journeyDate}</div>
+                      <div className="text-xs text-slate-500">PNR: {ticket.pnr} · {ticket.classCode} · {ticket.passengers.length} passenger(s)</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-sm">{formatRupees(ticket.totalPaid)}</div>
+                      <span className="text-xs font-semibold text-emerald-700">{ticket.bookingStatus}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <h3 className="font-bold text-slate-900 mt-5 mb-2">Saved Travellers</h3>
+            <div className="flex flex-wrap gap-2">
+              {savedTravellers.map((traveller, index) => (
+                <span key={index} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-700">{traveller.name}</span>
+              ))}
+            </div>
+            <p className="text-[11px] text-slate-500 mt-4">This prototype shows bookings and profile data saved in this browser. It does not connect to or retrieve records from an actual IRCTC account.</p>
+          </div>
+        </div>
+      )}
+
       {loginModalOpen && (
         <div
           role="dialog"
@@ -1122,7 +1180,9 @@ export default function App() {
               onClick={() => {
                 const name = userIdInput.trim() || 'Rail Traveller';
                 setLoggedInUser(name);
+                try { localStorage.setItem('irctc_demo_user', name); } catch { /* ignore */ }
                 setLoginModalOpen(false);
+                setMyAccountOpen(true);
                 notify(`Signed in as ${name}`);
               }}
             >
