@@ -3999,3 +3999,68 @@ textarea {
     transition: none;
   }
 }
+
+
+/* Compact class fares and service highlights */
+.route-highlights-panel {
+  padding: 10px 12px;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.route-highlights-panel .route-class-grid {
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.route-highlights-panel .route-class-card {
+  padding: 5px 7px;
+  border-radius: 7px;
+}
+.route-highlights-panel .route-class-card b {
+  font-size: 10px;
+  line-height: 1.2;
+}
+.route-highlights-panel .route-class-card span {
+  font-size: 10.5px;
+}
+.route-highlights-panel .highlight-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.route-highlights-panel .highlight-row {
+  padding: 4px 6px;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+.route-highlights-panel .seat-fare-summary {
+  padding-top: 6px;
+  margin-top: 2px;
+}
+.route-highlight-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.route-remove-food {
+  border: 1px solid #f1c6c2;
+  background: #fff7f6;
+  color: #a33b30;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.route-remove-food:hover {
+  background: #feeceb;
+}
+@media (max-width: 640px) {
+  .route-highlights-panel .route-class-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .route-highlights-panel .highlight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
