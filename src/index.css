@@ -4064,3 +4064,56 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Final compact layout for Classes & service highlights */
+.route-highlights-panel {
+  justify-content: flex-start !important;
+  align-self: start;
+  gap: 5px !important;
+  padding: 9px 10px !important;
+  min-height: 0 !important;
+}
+.route-highlights-panel > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.route-highlights-panel .route-detail-head {
+  margin: 0 0 2px !important;
+}
+.route-highlights-panel .route-detail-head p {
+  margin: 1px 0 0 !important;
+}
+.route-highlights-panel .route-class-grid {
+  margin: 3px 0 4px !important;
+  gap: 4px !important;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)) !important;
+}
+.route-highlights-panel .route-class-card {
+  padding: 5px 6px !important;
+  min-height: 0 !important;
+}
+.route-highlights-panel .highlight-list {
+  gap: 4px !important;
+}
+.route-highlights-panel .highlight-row {
+  padding: 4px 6px !important;
+  line-height: 1.2 !important;
+}
+.route-highlights-panel .seat-fare-summary {
+  margin-top: 2px !important;
+  padding-top: 5px !important;
+}
+.route-highlights-panel .route-highlight-actions {
+  gap: 5px !important;
+}
+.route-highlights-panel .route-remove-food {
+  white-space: nowrap;
+  padding: 6px 8px !important;
+}
+@media (min-width: 900px) {
+  .route-highlights-panel .highlight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
