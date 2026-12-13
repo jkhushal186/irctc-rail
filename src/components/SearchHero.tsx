@@ -124,7 +124,7 @@ const StationCombobox: React.FC<StationInputProps> = ({
             }
           }}
           placeholder="Type station or city..."
-          className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:border-[#1B365D] focus:ring-2 focus:ring-[#1B365D]/10"
+          className="w-full h-8 pl-9 pr-2 rounded-md border-0 bg-transparent text-sm font-semibold text-slate-900 focus:outline-none focus:ring-0"
         />
       </div>
       {open && (
@@ -371,31 +371,35 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
                 {/* Mode 1: Book Ticket */}
                 {mode === 'ticket' && (
                   <form onSubmit={handleTicketSubmit} className="space-y-3.5">
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
-                      <StationCombobox
-                        id="fromStation"
-                        label="From Station"
-                        valueCode={fromCode}
-                        onChangeCode={setFromCode}
-                        excludeCode={toCode}
-                      />
+                    <div className={`flex flex-col sm:flex-row sm:items-center gap-0 rounded-xl border border-slate-300 bg-white px-3 py-2 ${hasSearched ? 'sm:py-1.5' : ''}`}>
+                      <div className="flex-1 min-w-0">
+                        <StationCombobox
+                          id="fromStation"
+                          label="FROM"
+                          valueCode={fromCode}
+                          onChangeCode={setFromCode}
+                          excludeCode={toCode}
+                        />
+                      </div>
 
                       <button
                         type="button"
                         onClick={handleSwap}
                         aria-label="Swap departure and destination stations"
-                        className="self-center sm:mb-0.5 w-10 h-10 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center shrink-0 transition-transform duration-150 active:scale-95 cursor-pointer"
+                        className="self-center my-1 sm:my-0 sm:mx-3 w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#1B365D] flex items-center justify-center shrink-0 transition-transform duration-150 active:scale-95 cursor-pointer"
                       >
-                        <ArrowLeftRight className="w-4 h-4" />
+                        <ArrowLeftRight className="w-3.5 h-3.5" />
                       </button>
 
-                      <StationCombobox
-                        id="toStation"
-                        label="To Station"
-                        valueCode={toCode}
-                        onChangeCode={setToCode}
-                        excludeCode={fromCode}
-                      />
+                      <div className="flex-1 min-w-0">
+                        <StationCombobox
+                          id="toStation"
+                          label="TO"
+                          valueCode={toCode}
+                          onChangeCode={setToCode}
+                          excludeCode={fromCode}
+                        />
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
