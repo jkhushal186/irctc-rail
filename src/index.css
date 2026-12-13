@@ -4183,3 +4183,13 @@ textarea {
     letter-spacing: .06em;
   }
 }
+
+
+/* Keep Passenger Services cards at their natural height when train results expand */
+.status-tool {
+  align-self: flex-start;
+  height: fit-content;
+  min-height: 0;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+}
